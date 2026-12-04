@@ -5,12 +5,12 @@
 <meta name="author" content="Ted Svärd">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Luna — en svensk Mixture-of-Experts-språkmodell som Ted Svärd tränat helt från grunden på sin MacBook: Luna 1BE87, en miljard parametrar varav 87 miljoner aktiva.">
+<meta name="description" content="Luna 2 — en svensk Mixture-of-Experts-språkmodell som Ted Svärd från Kvänum tränat helt från grunden: 1,2 miljarder parametrar varav cirka 145 miljoner aktiva, egen tokenizer, verktyg och tänkläge.">
 <title>Luna — svensk AI från grunden · Ted Svärd</title>
 <link rel="canonical" href="https://tedsvard.se/luna.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Luna — en svensk språkmodell tränad från grunden">
-<meta property="og:description" content="1 miljard parametrar, 16 experter, egen svensk tokenizer. Byggd av en person, med en MacBook och 11 dollar.">
+<meta property="og:description" content="1,2 miljarder parametrar, 96 experter, egen tokenizer, ~4,8 miljarder tokens. Byggd av en person på ett dygn, med en MacBook och hyrda GPU:er för ~40 dollar.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23101114%27/%3E%3Cpath d=%27M20 8a9 9 0 1 0 4 15A7 7 0 0 1 20 8z%27 fill=%27%23FFC878%27/%3E%3C/svg%3E">
 <style>
@@ -54,15 +54,15 @@
 <header class="ornith-hero wrap">
   <div class="eyebrow">Egen språkmodell · Tränad från grunden</div>
   <h1 style="font-family:var(--sans);font-weight:700;letter-spacing:-.03em;font-size:clamp(2.2rem,5vw,3.8rem);margin-top:18px">
-    Luna — en svensk AI som jag <em style="font-family:var(--serif);font-weight:400;color:var(--signal)">byggt själv</em>.
+    Luna 2 — en svensk AI som jag <em style="font-family:var(--serif);font-weight:400;color:var(--signal)">byggt själv</em>.
   </h1>
   <p class="lede" style="margin-top:18px;max-width:62ch;color:var(--ink-soft);font-size:1.08rem;line-height:1.6">
     Inte en finjusterad kopia av någon annans modell, utan en språkmodell som jag tränat helt från noll:
-    egen arkitektur, egen svensk tokenizer, egen datapipeline. Allt tränat på min egen MacBook.
+    egen arkitektur, egen tokenizer, egen träningskod och egen datapipeline. Hon vet själv vem som byggt henne.
   </p>
   <div class="status-line">
     <span class="dot"></span>
-    <span>Luna 1BE87 · färdigtränad oktober 2026</span>
+    <span>Luna 2 · första versionen december 2026</span>
   </div>
 </header>
 
@@ -70,51 +70,68 @@
 
   <section class="about-grid reveal">
     <div>
-      <p>Den senaste versionen heter <strong>Luna 1BE87</strong>: en miljard parametrar totalt, men bara cirka 87 miljoner används för varje ord. Den är en <strong>Mixture-of-Experts-modell</strong> med 64 små experter, där en router väljer de två som passar bäst för varje token, plus en expert som alltid är med.</p>
-      <p>Målet var att slå Googles Gemma 4 E2B på svenska, med naturliga samtal först och modern svensk kunskap därefter, och att vara minst dubbelt så effektiv att köra. Därför är nästan allt Luna läst svenska.</p>
-      <p>Hela modellen tränades på min egen MacBook. Före den gjorde jag 39 mindre experiment för att ta reda på vad som faktiskt fungerar i liten skala, och bara det som höll gick vidare.</p>
+      <p><strong>Luna 2</strong> är en <strong>Mixture-of-Experts-modell</strong> med 1,2 miljarder parametrar, men bara cirka 145 miljoner används för varje ord. En router väljer de sex av 96 små experter som passar bäst för varje token, plus en expert som alltid är med. Det gör henne liten och snabb nog för en vanlig dator.</p>
+      <p>Hon är tränad på nästan fem miljarder tokens – i huvudsak svensk text av hög kvalitet – och sedan på tusentals svenska samtal. Hon kan föra samtal, tänka steg för steg och använda <strong>verktyg</strong>: söka på nätet, läsa webbsidor och slå i databaser, och bygga sina svar på det hon hittar.</p>
+      <p>Allt är gjort på ungefär ett dygn: data, generering och tester på min MacBook, själva träningen på hyrda grafikkort för totalt runt 40 dollar.</p>
     </div>
     <div class="about-facts">
       <dl>
         <dt>Arkitektur</dt><dd>Sparse Mixture-of-Experts, decoder-transformer</dd>
-        <dt>Parametrar</dt><dd>1,0 miljarder totalt · ~87 M aktiva</dd>
-        <dt>Experter</dt><dd>64 st, 2 aktiva per token + 1 delad</dd>
-        <dt>Lager</dt><dd>12 · GQA · RoPE · QK-norm · SwiGLU</dd>
-        <dt>Extra</dt><dd>Uppslagsminne för vanliga ordföljder (nästan gratis vid körning)</dd>
-        <dt>Tokenizer</dt><dd>Egen svensk BPE, 32 768 tokens</dd>
-        <dt>Träningsdata</dt><dd>2,4 miljarder tokens, i huvudsak svenska</dd>
-        <dt>Hårdvara</dt><dd>MacBook Pro M4 Max, MLX</dd>
+        <dt>Parametrar</dt><dd>1,2 miljarder totalt · ~145 M aktiva</dd>
+        <dt>Experter</dt><dd>96 finkorniga, 6 aktiva per token + 1 delad</dd>
+        <dt>Lager</dt><dd>16 · GQA · RoPE · QK-norm · SwiGLU</dd>
+        <dt>Extra</dt><dd>Uppslagsminne för vanliga ordföljder · tänkläge · verktygsanrop</dd>
+        <dt>Tokenizer</dt><dd>Egen BPE för svenska + engelska, 48 000 tokens</dd>
+        <dt>Träningsdata</dt><dd>~4,8 miljarder tokens + svenska samtal</dd>
+        <dt>Optimerare</dt><dd>Muon + AdamW</dd>
       </dl>
     </div>
   </section>
 
   <section class="rail-head reveal"><h2>Så byggde jag den</h2></section>
   <ol class="luna-steps reveal">
-    <li><div><h3>40 experiment</h3><p>Varje idé testades först i liten skala mot samma baslinje. Optimeraren Muon gav nästan dubbelt så mycket lärande per token och fick följa med; andra idéer, som att förutsäga två ord i taget, hjälpte inte i den här storleken och ströks.</p></div></li>
-    <li><div><h3>Svensk tokenizer</h3><p>En egen ordstyckare tränad på svensk text. Den delar svenska meningar i betydligt färre bitar än engelska modeller gör, och det gör Luna både snabbare och smartare per beräkning.</p></div></li>
-    <li><div><h3>Data</h3><p>Hela svenska Wikipedia, svenska webbsidor (FineWeb-2) och syntetisk svensk text, totalt 2,4 miljarder tokens.</p></div></li>
-    <li><div><h3>Förträning</h3><p>Ungefär fem dygn i sträck på MacBooken, med sparpunkter var trettionde minut så att den kunde pausas när jag behövde datorn.</p></div></li>
-    <li><div><h3>Samtalsträning</h3><p>Tiotusentals svenska dialoger, fakta, resonemang och skrivuppgifter, plus att Luna vet vem som byggt den. Den senaste versionen klarar att minnas namn och ort några repliker bak i ett samtal.</p></div></li>
+    <li><div><h3>Lärdomar från förra versionen</h3><p>Den första Luna tränades på en MacBook. När jag granskade den hittade jag ett fel som gjorde att den i praktiken sett samma lilla del av datan om och om igen. Luna 2 byggdes därför från grunden med automatiska tester för allt sådant – bland annat att en avbruten träning fortsätter bitidentiskt.</p></div></li>
+    <li><div><h3>Egen tokenizer</h3><p>En ny ordstyckare för svenska och engelska, där siffror delas upp en och en för att underlätta räkning. Den delar svenska ungefär 9 % effektivare och engelska 30 % effektivare än den förra.</p></div></li>
+    <li><div><h3>Data av hög kvalitet</h3><p>Den bästa tiondelen av svensk webbtext (FineWeb2-HQ), svenska Wikipedia rensad från cirka en tredjedel botskrivna mallartiklar, engelsk lärotext och matematik – och ingen text upprepas mer än nödvändigt.</p></div></li>
+    <li><div><h3>Förträning på hyrda GPU:er</h3><p>Ungefär 4,3 miljarder tokens med konstant inlärningstakt och sedan en nedtrappning på den bästa datan med längre kontext. Prisvakter stängde automatiskt allt som inte gjorde nytta.</p></div></li>
+    <li><div><h3>Samtalsträning</h3><p>Svenska samtal skrivna av öppna lärarmodeller och granskade ett och ett av en strängare modell – bara cirka 72 % godkändes. Med samtal om resonemang, sökning, databaser och förståelse av text, och om att hon är skapad av Ted Svärd från Kvänum.</p></div></li>
   </ol>
 
-  <section class="rail-head reveal"><h2>Resultatet</h2></section>
+  <section class="rail-head reveal"><h2>Så låter hon</h2></section>
   <section class="luna-two reveal">
     <div class="about-facts">
-      <h3>Det Luna är bra på</h3>
+      <h3>"Vem är du?"</h3>
+      <ul style="list-style:none;padding-left:0"><li>"Jag är Luna, en svensk AI-assistent. Jag är skapad och tränad från grunden av Ted Svärd från Kvänum."</li></ul>
+      <h3 style="margin-top:18px">"Är du ChatGPT?"</h3>
+      <ul style="list-style:none;padding-left:0"><li>"Nej, jag är inte ChatGPT. Jag är Luna, en egen svensk språkmodell som Ted Svärd från Kvänum har byggt och tränat själv."</li></ul>
+    </div>
+    <div class="about-facts">
+      <h3>Med webbsök påslaget</h3>
+      <ul style="list-style:none;padding-left:0"><li>Frågan om vem som vann årets stora musiktävling får henne att själv söka, läsa träffarna och svara utifrån dem – med källan.</li></ul>
+      <h3 style="margin-top:18px">"Ge mig tre tips för att sova bättre."</h3>
+      <ul style="list-style:none;padding-left:0"><li>Regelbundna tider, en lugn kvällsrutin och mindre skärmljus före läggdags – på naturlig svenska.</li></ul>
+    </div>
+  </section>
+
+  <section class="rail-head reveal"><h2>Ärligt läge</h2></section>
+  <section class="luna-two reveal">
+    <div class="about-facts">
+      <h3>Det Luna 2 är bra på</h3>
       <ul>
-        <li>Flytande svenska med bra ton, motfrågor och korta svar</li>
-        <li>Modellerar svensk text lika bra eller bättre än Gemma 4 E2B i sin egen domän</li>
-        <li>Ungefär 20 gånger billigare per ord att köra</li>
-        <li>Liten nog för en laptop</li>
+        <li>Flytande, naturlig svenska och rätt ton</li>
+        <li>Vet vem hon är och vem som byggt henne</li>
+        <li>Använder verktyg som webbsök och databaser när de finns</li>
+        <li>Klart bättre språkmodell än förra versionen (0,85 mot 1,26 bitar per byte på svensk text)</li>
+        <li>Liten och snabb – går på en vanlig dator</li>
       </ul>
     </div>
     <div class="about-facts">
-      <h3>Det Luna inte är</h3>
+      <h3>Det Luna 2 inte är</h3>
       <ul>
-        <li>Den slår inte Gemma 4 E2B på kunskap och resonemang (50 % mot 68 % på bästa provet)</li>
-        <li>Räknar fel och hittar ibland på detaljer</li>
+        <li>Räknar fortfarande fel</li>
+        <li>Kan hitta på detaljer, och läser långa sökresultat ojämnt</li>
         <li>Inte i närheten av ChatGPT eller Claude</li>
-        <li>Ett steg på vägen, inte ett slutmål</li>
+        <li>En första version – nästa samtalsträning har dubbelt så mycket data</li>
       </ul>
     </div>
   </section>
@@ -122,12 +139,12 @@
   <section class="rail-head reveal"><h2>Nästa steg</h2></section>
   <section class="about-grid reveal" style="margin-top:26px">
     <div>
-      <p>Allt är byggt för att kunna fortsätta därifrån det slutade. Med mer unik data och en större modell är målet fortfarande en öppen svensk modell som håller jämna steg med de bästa små modellerna på svenska, och som kan köras här i Sverige utan att data lämnar landet.</p>
+      <p>Närmast väntar en sista samtalsträning med betydligt fler granskade samtal, som ska göra henne säkrare på fakta, räkning och att läsa det hon söker fram. Målet är fortfarande en öppen svensk modell som kan köras här i Sverige utan att data lämnar landet.</p>
     </div>
     <div class="about-facts">
       <dl>
-        <dt>Större</dt><dd>~2–3 miljarder parametrar, längre träning</dd>
-        <dt>Mer data</dt><dd>Fler unika svenska texter och samtal</dd>
+        <dt>Mer samtal</dt><dd>Fler granskade svenska samtal, särskilt med verktyg</dd>
+        <dt>Bättre fakta</dt><dd>Sök och databaser som stöd i stället för att gissa</dd>
         <dt>Öppen</dt><dd>Planen är att släppa vikterna fritt</dd>
       </dl>
     </div>
