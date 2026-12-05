@@ -82,7 +82,7 @@
         <dt>Lager</dt><dd>16 · GQA · RoPE · QK-norm · SwiGLU</dd>
         <dt>Extra</dt><dd>Uppslagsminne för vanliga ordföljder · tänkläge · verktygsanrop</dd>
         <dt>Tokenizer</dt><dd>Egen BPE för svenska + engelska, 48 000 tokens</dd>
-        <dt>Träningsdata</dt><dd>~4,8 miljarder tokens + svenska samtal</dd>
+        <dt>Träningsdata</dt><dd>~4,8 miljarder tokens + egna genererade svenska samtal</dd>
         <dt>Optimerare</dt><dd>Muon + AdamW</dd>
       </dl>
     </div>
@@ -92,9 +92,10 @@
   <ol class="luna-steps reveal">
     <li><div><h3>Lärdomar från förra versionen</h3><p>Den första Luna tränades på en MacBook. När jag granskade den hittade jag ett fel som gjorde att den i praktiken sett samma lilla del av datan om och om igen. Luna 2 byggdes därför från grunden med automatiska tester för allt sådant – bland annat att en avbruten träning fortsätter bitidentiskt.</p></div></li>
     <li><div><h3>Egen tokenizer</h3><p>En ny ordstyckare för svenska och engelska, där siffror delas upp en och en för att underlätta räkning. Den delar svenska ungefär 9 % effektivare och engelska 30 % effektivare än den förra.</p></div></li>
-    <li><div><h3>Data av hög kvalitet</h3><p>Den bästa tiondelen av svensk webbtext (FineWeb2-HQ), svenska Wikipedia rensad från cirka en tredjedel botskrivna mallartiklar, engelsk lärotext och matematik – och ingen text upprepas mer än nödvändigt.</p></div></li>
+    <li><div><h3>Data av hög kvalitet</h3><p>Den bästa tiondelen av svensk webbtext, svensk uppslagsverkstext rensad från cirka en tredjedel botskrivna mallartiklar, engelsk lärotext och matematik – och ingen text upprepas mer än nödvändigt.</p></div></li>
     <li><div><h3>Förträning på hyrda GPU:er</h3><p>Ungefär 4,3 miljarder tokens med konstant inlärningstakt och sedan en nedtrappning på den bästa datan med längre kontext. Prisvakter stängde automatiskt allt som inte gjorde nytta.</p></div></li>
-    <li><div><h3>Samtalsträning</h3><p>Svenska samtal skrivna av öppna lärarmodeller och granskade ett och ett av en strängare modell – bara cirka 72 % godkändes. Med samtal om resonemang, sökning, databaser och förståelse av text, och om att hon är skapad av Ted Svärd från Kvänum.</p></div></li>
+    <li><div><h3>Egen samtalsdata</h3><p>Samtalsdatan är min egen: svenska samtal som öppna språkmodeller genererar på min MacBook, styrda av mina egna instruktioner och ämnen. Först cirka 12 000 samtal som granskades ett och ett av en strängare modell – bara cirka 72 % godkändes – om resonemang, sökning, databaser, förståelse av text, och om att hon är skapad av Ted Svärd från Kvänum.</p></div></li>
+    <li><div><h3>Tränad vidare på MacBooken</h3><p>Modellen är portad till Apples MLX, så MacBooken kan träna vidare själv – en hel samtalsträning tar under en timme. Varje ny version testas automatiskt och tar bara över om den blir bättre. I chatten slår hon nu själv upp fakta i en egen faktadatabas när du frågar något.</p></div></li>
   </ol>
 
   <section class="rail-head reveal"><h2>Så låter hon</h2></section>
@@ -131,7 +132,7 @@
         <li>Räknar fortfarande fel</li>
         <li>Kan hitta på detaljer, och läser långa sökresultat ojämnt</li>
         <li>Inte i närheten av ChatGPT eller Claude</li>
-        <li>En första version – nästa samtalsträning har dubbelt så mycket data</li>
+        <li>Har fortfarande svårt att förstå vad man menar och tappar tråden i längre samtal – det är nästa sak jag tränar bort</li>
       </ul>
     </div>
   </section>
@@ -139,11 +140,13 @@
   <section class="rail-head reveal"><h2>Nästa steg</h2></section>
   <section class="about-grid reveal" style="margin-top:26px">
     <div>
-      <p>Närmast väntar en sista samtalsträning med betydligt fler granskade samtal, som ska göra henne säkrare på fakta, räkning och att läsa det hon söker fram. Målet är fortfarande en öppen svensk modell som kan köras här i Sverige utan att data lämnar landet.</p>
+      <p>Just nu genererar MacBooken samtal dygnet runt i en vecka – hundratusentals långa svenska samtal om teknik, familjeliv, politik, AI och vardag, med turtagning, följdfrågor, missförstånd som reds ut och ämnesbyten. Samtidigt förbereds svensk dialog och vardagstext för mer förträning: offentliga debatter med repliker, film- och tv-dialog och forumtext.</p>
+      <p>Efter veckan tränas allt färdigt på hyrda grafikkort, och sedan fortsätter MacBooken att generera och träna i en egen loop. Målet är fortfarande en öppen svensk modell som kan köras här i Sverige utan att data lämnar landet.</p>
     </div>
     <div class="about-facts">
       <dl>
-        <dt>Mer samtal</dt><dd>Fler granskade svenska samtal, särskilt med verktyg</dd>
+        <dt>Mer samtal</dt><dd>Hundratusentals egna genererade samtal med turtagning</dd>
+        <dt>Mer dialog</dt><dd>Ytterligare förträning på svensk dialog och vardagstext</dd>
         <dt>Bättre fakta</dt><dd>Sök och databaser som stöd i stället för att gissa</dd>
         <dt>Öppen</dt><dd>Planen är att släppa vikterna fritt</dd>
       </dl>
